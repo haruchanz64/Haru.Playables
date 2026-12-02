@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PlayablesAnimatorController.Core
+namespace Haru.Playables.Core
 {
     /// <summary>
     /// Normalized-time callback triggered when playback crosses the specified clip progress in [0, 1].

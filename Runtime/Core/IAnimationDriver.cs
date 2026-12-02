@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PlayablesAnimatorController.Core
+namespace Haru.Playables.Core
 {
     /// <summary>
     /// Unified code-driven animation playback contract implemented by <see cref="Components.CustomAnimController"/>

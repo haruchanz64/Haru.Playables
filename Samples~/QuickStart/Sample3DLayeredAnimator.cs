@@ -1,8 +1,8 @@
-using PlayablesAnimatorController.Components;
-using PlayablesAnimatorController.Core;
+using Haru.Playables.Components;
+using Haru.Playables.Core;
 using UnityEngine;
 
-namespace PlayablesAnimatorController.Samples
+namespace Haru.Playables.Samples
 {
     /// <summary>
     /// Example 3D layered controller demonstrating smooth cross-fades on layer 0,

@@ -1,8 +1,8 @@
-using PlayablesAnimatorController.Core;
+using Haru.Playables.Core;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace PlayablesAnimatorController.Tests
+namespace Haru.Playables.Tests
 {
     public sealed class PlayableAnimGraphTests
     {

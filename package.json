@@ -1,8 +1,8 @@
 {
-  "name": "com.haruchanz64.playables-animator-controller",
+  "name": "com.haruchanz64.playables",
   "version": "1.0.1",
-  "displayName": "PlayablesAnimatorController",
-  "description": "Code-driven 2D and 3D animation controller for Unity built on the Playables API without AnimatorController state graphs. Includes cross-fade blending, masked layers, normalized-time events, an optional code state machine, and a UI Toolkit debugger.",
+  "displayName": "Haru Playables",
+  "description": "Code-driven 2D and 3D Unity animation controller built on the Playables API without AnimatorController state graphs, with cross-fades, masked layers, and a UI Toolkit debugger.",
   "unity": "6000.0",
   "license": "MIT",
   "keywords": [
@@ -21,8 +21,8 @@
   },
   "samples": [
     {
-      "displayName": "2D & 3D Quick Start",
-      "description": "Minimal 2D side-scroller and 3D layered animation examples using PlayablesAnimatorController without an AnimatorController.",
+      "displayName": "Haru Playables",
+      "description": "Code-driven 2D and 3D Unity animation controller built on the Playables API without AnimatorController state graphs, with cross-fades, masked layers, and a UI Toolkit debugger.",
       "path": "Samples~/QuickStart"
     }
   ]

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PlayablesAnimatorController.Core
+namespace Haru.Playables.Core
 {
     /// <summary>
     /// Serializable entry in an <see cref="AnimSetAsset"/> mapping a string key to an <see cref="AnimationClip"/> and default playback settings.
@@ -54,7 +54,7 @@ namespace PlayablesAnimatorController.Core
     /// <summary>
     /// Optional <see cref="ScriptableObject"/> mapping string keys to <see cref="AnimationClip"/> entries and default transition settings.
     /// </summary>
-    [CreateAssetMenu(fileName = "AnimSet", menuName = "PlayablesAnimatorController/Animation Set", order = 100)]
+    [CreateAssetMenu(fileName = "AnimSet", menuName = "Haru/Playables/Animation Set", order = 100)]
     public class AnimSetAsset : ScriptableObject
     {
         /// <summary>

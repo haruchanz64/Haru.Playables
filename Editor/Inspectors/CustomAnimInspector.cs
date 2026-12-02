@@ -1,12 +1,12 @@
-using PlayablesAnimatorController.Components;
-using PlayablesAnimatorController.Core;
-using PlayablesAnimatorController.Editor.UI;
+using Haru.Playables.Components;
+using Haru.Playables.Core;
+using Haru.Playables.Editor.UI;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace PlayablesAnimatorController.Editor.Inspectors
+namespace Haru.Playables.Editor.Inspectors
 {
     /// <summary>
     /// UI Toolkit custom inspector for <see cref="CustomAnimController"/> displaying default serialized fields
@@ -96,7 +96,7 @@ namespace PlayablesAnimatorController.Editor.Inspectors
         /// <param name="target">Visual element receiving the stylesheet.</param>
         internal static void AttachStyles(VisualElement target)
         {
-            const string pkgPath = "Packages/com.haruchanz64.playables-animator-controller/Editor/UI/CustomAnimStyles.uss";
+            const string pkgPath = "Packages/com.haruchanz64.playables/Editor/UI/CustomAnimStyles.uss";
             var sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(pkgPath);
             if (sheet == null)
             {

@@ -1,12 +1,8 @@
 {
-  "name": "PlayablesAnimatorController.Editor",
-  "rootNamespace": "PlayablesAnimatorController.Editor",
-  "references": [
-    "PlayablesAnimatorController.Runtime"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
+  "name": "Haru.Playables.Runtime",
+  "rootNamespace": "Haru.Playables",
+  "references": [],
+  "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": false,

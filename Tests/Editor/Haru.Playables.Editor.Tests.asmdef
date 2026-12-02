@@ -1,11 +1,11 @@
 {
-  "name": "PlayablesAnimatorController.Editor.Tests",
-  "rootNamespace": "PlayablesAnimatorController.Tests",
+  "name": "Haru.Playables.Editor.Tests",
+  "rootNamespace": "Haru.Playables.Tests",
   "references": [
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
-    "PlayablesAnimatorController.Runtime",
-    "PlayablesAnimatorController.Editor"
+    "Haru.Playables.Runtime",
+    "Haru.Playables.Editor"
   ],
   "includePlatforms": [
     "Editor"

@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using PlayablesAnimatorController.Core;
-using PlayablesAnimatorController.States;
+using Haru.Playables.Core;
+using Haru.Playables.States;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace PlayablesAnimatorController.Tests
+namespace Haru.Playables.Tests
 {
     public sealed class AnimStateMachineTests
     {

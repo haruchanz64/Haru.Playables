@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using PlayablesAnimatorController.Components;
-using PlayablesAnimatorController.Core;
-using PlayablesAnimatorController.Editor.Inspectors;
+using Haru.Playables.Components;
+using Haru.Playables.Core;
+using Haru.Playables.Editor.Inspectors;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace PlayablesAnimatorController.Editor.UI
+namespace Haru.Playables.Editor.UI
 {
     /// <summary>
     /// UI Toolkit live Playables debugger showing active layers, cross-fade progress,
@@ -27,7 +27,7 @@ namespace PlayablesAnimatorController.Editor.UI
         /// <summary>
         /// Opens or focuses the live Animation Debugger window from the Unity Tools menu.
         /// </summary>
-        [MenuItem("Tools/HaruChanZ64/Animation/PlayablesAnimatorController/Animation Debugger", false, 110)]
+        [MenuItem("Tools/Haru/Animation/Playables/Animation Debugger", false, 110)]
         public static void ShowWindow()
         {
             var window = GetWindow<AnimDebuggerWindow>("Anim Debugger");

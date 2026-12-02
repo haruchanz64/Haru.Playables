@@ -1,4 +1,4 @@
-# PlayablesAnimatorController
+# Haru.Playables
 
 Code-driven 2D and 3D animation controller for Unity built directly on the `Playables` API. It plays 2D Sprite `AnimationClip` assets and 3D skeletal rigs on a standard `Animator` component without requiring an `AnimatorController` state graph.
 
@@ -10,7 +10,7 @@ Code-driven 2D and 3D animation controller for Unity built directly on the `Play
 - **Priority locks and normalized-time events (`AnimPlayRequest`, `AnimClipEvent`):** Keep lower-priority clips from interrupting higher-priority actions until a non-looping clip finishes, and invoke C# callbacks when playback crosses `[0, 1]` clip markers (including across loop wrap-arounds).
 - **Keyed clip sets (`AnimSetAsset`):** Optional `ScriptableObject` mapping case-sensitive string keys to clips, default fade times, speeds, layers, priorities, and optional `nextKeyOnComplete` chaining via `PlayByKey`.
 - **Optional code state machine (`AnimStateMachine`):** Register named `AnimStateDefinition` entries, prioritized `IAnimTransitionRule` predicates, `"*"` any-state rules, enter/exit hooks, and automatic return states on clip completion.
-- **UI Toolkit inspection and debugging:** Ships with `CustomAnimInspector` and `AnimDebuggerWindow` (`Tools > HaruChanZ64 > Animation > PlayablesAnimatorController > Animation Debugger`) showing live layer progress bars, cross-fade weights, recent clip history, and manual test playback controls.
+- **UI Toolkit inspection and debugging:** Ships with `CustomAnimInspector` and `AnimDebuggerWindow` (`Tools > Haru > Animation > Playables > Animation Debugger`) showing live layer progress bars, cross-fade weights, recent clip history, and manual test playback controls.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ Code-driven 2D and 3D animation controller for Unity built directly on the `Play
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/PlayablesAnimatorController.git
+https://github.com/haruchanz64/Haru.Playables.git
 ```
 
 ### Local package
@@ -36,7 +36,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.playables-animator-controller": "file:../Plugins/PlayablesAnimatorController"
+    "com.haruchanz64.playables": "file:../Plugins/Haru.Playables"
   }
 }
 ```
@@ -45,9 +45,9 @@ Add the package path to `Packages/manifest.json`:
 
 1. Add `CustomAnimController` to any GameObject with an `Animator` component (it enforces `[RequireComponent(typeof(Animator))]`). Leave the `Animator` component's **Controller** field empty.
 2. *(Optional)* Configure additional entries in the **Layers** list on `CustomAnimController` (for example, layer `1` with an upper-body `AvatarMask` and `defaultWeight = 0`).
-3. *(Optional)* Create a keyed clip library via **Assets > Create > PlayablesAnimatorController > Animation Set**, populate its `entries` list, assign it to `Animation Set` on `CustomAnimController`, and set `Initial Key` to play a starting clip automatically on `OnEnable`.
+3. *(Optional)* Create a keyed clip library via **Assets > Create > Playables > Animation Set**, populate its `entries` list, assign it to `Animation Set` on `CustomAnimController`, and set `Initial Key` to play a starting clip automatically on `OnEnable`.
 4. Drive clips from your gameplay scripts using `CustomAnimController.Play(...)`, `CustomAnimController.PlayByKey(...)`, or an `AnimStateMachine`.
-5. Enter Play Mode and open **Tools > HaruChanZ64 > Animation > PlayablesAnimatorController > Animation Debugger** (or click **Open Animation Debugger** in the `CustomAnimController` Inspector) to monitor layer progress, cross-fade weights, and clip history, or trigger manual test clips.
+5. Enter Play Mode and open **Tools > Haru > Animation > Playables > Animation Debugger** (or click **Open Animation Debugger** in the `CustomAnimController` Inspector) to monitor layer progress, cross-fade weights, and clip history, or trigger manual test clips.
 
 ## Core concepts
 
@@ -79,8 +79,8 @@ Add the package path to `Packages/manifest.json`:
 ### 1. Direct playback with priority lock, hit-frame events, and overlay layers
 
 ```csharp
-using PlayablesAnimatorController.Components;
-using PlayablesAnimatorController.Core;
+using Haru.Playables.Components;
+using Haru.Playables.Core;
 using UnityEngine;
 
 public sealed class PlayerAnimator : MonoBehaviour
@@ -121,7 +121,7 @@ public sealed class PlayerAnimator : MonoBehaviour
 Assign an `AnimSetAsset` to `CustomAnimController.AnimationSet` in the Inspector (or via code) to play clips by string key and optionally override fade duration or target layer:
 
 ```csharp
-using PlayablesAnimatorController.Components;
+using Haru.Playables.Components;
 using UnityEngine;
 
 public sealed class KeyedCharacterAnimator : MonoBehaviour
@@ -147,9 +147,9 @@ Implement `IAnimTransitionRule` for reusable transition logic (such as exit-time
 
 ```csharp
 using System;
-using PlayablesAnimatorController.Components;
-using PlayablesAnimatorController.Core;
-using PlayablesAnimatorController.States;
+using Haru.Playables.Components;
+using Haru.Playables.Core;
+using Haru.Playables.States;
 using UnityEngine;
 
 public sealed class ExitTimeTransitionRule : IAnimTransitionRule
@@ -238,7 +238,7 @@ public sealed class ComboStateDriver : MonoBehaviour
 For custom update schedulers, timeline previews, or EditMode unit tests, construct `PlayableAnimGraph` directly with `manualUpdateMode: true` and dispose it when finished:
 
 ```csharp
-using PlayablesAnimatorController.Core;
+using Haru.Playables.Core;
 using UnityEngine;
 
 public sealed class ManualGraphStepper
@@ -258,16 +258,16 @@ public sealed class ManualGraphStepper
 
 | Type | Namespace | Purpose | Built-in implementation |
 | :--- | :--- | :--- | :--- |
-| `IAnimationDriver` | `PlayablesAnimatorController.Core` | Unified playback contract for clip playback, keyed lookups, layer weights, speed, and state queries | `CustomAnimController` (plus mock drivers in tests) |
-| `PlayableAnimGraph` | `PlayablesAnimatorController.Core` | Pure C# `IDisposable` wrapper around `PlayableGraph`, `AnimationLayerMixerPlayable`, and per-layer cross-fade mixers | `PlayableAnimGraph` |
-| `CustomAnimController` | `PlayablesAnimatorController.Components` | `MonoBehaviour` attaching a `PlayableAnimGraph` to an `Animator` with `AnimSetAsset` support and debugger history | `CustomAnimController` |
-| `AnimPlayRequest` | `PlayablesAnimatorController.Core` | Value struct describing clip, layer, fade duration, speed, start time, priority, completion callback, and events | `AnimPlayRequest.Create(...)` |
-| `AnimClipEvent` | `PlayablesAnimatorController.Core` | Readonly struct pairing a `[0, 1]` normalized marker with a callback | `AnimClipEvent` |
-| `AnimPlaybackState` | `PlayablesAnimatorController.Core` | Observable snapshot of a layer's active/previous clips, timing, weights, loop count, completion, and priority | Returned by `GetLayerState` |
-| `AnimLayerConfig` | `PlayablesAnimatorController.Core` | Serialized layer weight, `AvatarMask`, and additive toggle | Used by `CustomAnimController` and `PlayableAnimGraph` |
-| `AnimSetAsset` | `PlayablesAnimatorController.Core` | `ScriptableObject` mapping case-sensitive keys to `AnimClipEntry` records | `AnimSetAsset` |
-| `AnimStateMachine` | `PlayablesAnimatorController.States` | Pure C# state machine driving one `IAnimationDriver` layer with prioritized rules and auto-return | `AnimStateMachine` |
-| `IAnimTransitionRule` | `PlayablesAnimatorController.States` | Pluggable transition predicate evaluated against `AnimPlaybackState` (`"*"` for any-state rules) | `FuncAnimTransitionRule` |
+| `IAnimationDriver` | `Haru.Playables.Core` | Unified playback contract for clip playback, keyed lookups, layer weights, speed, and state queries | `CustomAnimController` (plus mock drivers in tests) |
+| `PlayableAnimGraph` | `Haru.Playables.Core` | Pure C# `IDisposable` wrapper around `PlayableGraph`, `AnimationLayerMixerPlayable`, and per-layer cross-fade mixers | `PlayableAnimGraph` |
+| `CustomAnimController` | `Haru.Playables.Components` | `MonoBehaviour` attaching a `PlayableAnimGraph` to an `Animator` with `AnimSetAsset` support and debugger history | `CustomAnimController` |
+| `AnimPlayRequest` | `Haru.Playables.Core` | Value struct describing clip, layer, fade duration, speed, start time, priority, completion callback, and events | `AnimPlayRequest.Create(...)` |
+| `AnimClipEvent` | `Haru.Playables.Core` | Readonly struct pairing a `[0, 1]` normalized marker with a callback | `AnimClipEvent` |
+| `AnimPlaybackState` | `Haru.Playables.Core` | Observable snapshot of a layer's active/previous clips, timing, weights, loop count, completion, and priority | Returned by `GetLayerState` |
+| `AnimLayerConfig` | `Haru.Playables.Core` | Serialized layer weight, `AvatarMask`, and additive toggle | Used by `CustomAnimController` and `PlayableAnimGraph` |
+| `AnimSetAsset` | `Haru.Playables.Core` | `ScriptableObject` mapping case-sensitive keys to `AnimClipEntry` records | `AnimSetAsset` |
+| `AnimStateMachine` | `Haru.Playables.States` | Pure C# state machine driving one `IAnimationDriver` layer with prioritized rules and auto-return | `AnimStateMachine` |
+| `IAnimTransitionRule` | `Haru.Playables.States` | Pluggable transition predicate evaluated against `AnimPlaybackState` (`"*"` for any-state rules) | `FuncAnimTransitionRule` |
 
 ## Included samples
 

@@ -1,8 +1,8 @@
-using PlayablesAnimatorController.Components;
-using PlayablesAnimatorController.States;
+using Haru.Playables.Components;
+using Haru.Playables.States;
 using UnityEngine;
 
-namespace PlayablesAnimatorController.Samples
+namespace Haru.Playables.Samples
 {
     /// <summary>
     /// Example 2D sprite animation controller driven entirely in C# with zero AnimatorController graph.
