@@ -27,7 +27,7 @@ namespace Haru.Playables.Editor.UI
         /// <summary>
         /// Opens or focuses the live Animation Debugger window from the Unity Tools menu.
         /// </summary>
-        [MenuItem("Tools/Haru/Animation/Playables/Animation Debugger", false, 110)]
+        [MenuItem("Tools/Playables/Animation Debugger", false, 110)]
         public static void ShowWindow()
         {
             var window = GetWindow<AnimDebuggerWindow>("Anim Debugger");

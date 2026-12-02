@@ -54,7 +54,7 @@ namespace Haru.Playables.Core
     /// <summary>
     /// Optional <see cref="ScriptableObject"/> mapping string keys to <see cref="AnimationClip"/> entries and default transition settings.
     /// </summary>
-    [CreateAssetMenu(fileName = "AnimSet", menuName = "Haru/Playables/Animation Set", order = 100)]
+    [CreateAssetMenu(fileName = "AnimSet", menuName = "Playables/Animation Set", order = 100)]
     public class AnimSetAsset : ScriptableObject
     {
         /// <summary>
