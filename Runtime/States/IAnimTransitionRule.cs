@@ -1,7 +1,7 @@
 using System;
-using Haru.Playables.Core;
+using Playables.Core;
 
-namespace Haru.Playables.States
+namespace Playables.States
 {
     /// <summary>
     /// Pluggable predicate rule for code-driven animation state transitions evaluated by <see cref="AnimStateMachine"/>.

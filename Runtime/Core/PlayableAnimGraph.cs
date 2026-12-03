@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 
-namespace Haru.Playables.Core
+namespace Playables.Core
 {
     /// <summary>
     /// Pure C# Playables graph driver supporting 2D and 3D AnimationClips without an AnimatorController.

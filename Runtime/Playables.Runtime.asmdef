@@ -1,12 +1,8 @@
 {
-  "name": "Haru.Playables.Editor",
-  "rootNamespace": "Haru.Playables.Editor",
-  "references": [
-    "Haru.Playables.Runtime"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
+  "name": "Playables.Runtime",
+  "rootNamespace": "Playables",
+  "references": [],
+  "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": false,

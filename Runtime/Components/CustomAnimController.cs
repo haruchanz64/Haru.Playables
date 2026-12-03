@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Haru.Playables.Core;
+using Playables.Core;
 using UnityEngine;
 
-namespace Haru.Playables.Components
+namespace Playables.Components
 {
     /// <summary>
     /// MonoBehaviour driver attaching a code-driven PlayableAnimGraph to any 2D or 3D Animator

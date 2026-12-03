@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using Haru.Playables.Components;
-using Haru.Playables.Core;
-using Haru.Playables.Editor.Inspectors;
+using Playables.Components;
+using Playables.Core;
+using Playables.Editor.Inspectors;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Haru.Playables.Editor.UI
+namespace Playables.Editor.UI
 {
     /// <summary>
     /// UI Toolkit live Playables debugger showing active layers, cross-fade progress,

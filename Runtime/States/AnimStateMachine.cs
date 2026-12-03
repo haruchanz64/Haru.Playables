@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Haru.Playables.Core;
+using Playables.Core;
 using UnityEngine;
 
-namespace Haru.Playables.States
+namespace Playables.States
 {
     /// <summary>
     /// Configuration and lifecycle callbacks for a named state registered in <see cref="AnimStateMachine"/>.

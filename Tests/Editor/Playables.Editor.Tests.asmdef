@@ -1,11 +1,11 @@
 {
-  "name": "Haru.Playables.Editor.Tests",
-  "rootNamespace": "Haru.Playables.Tests",
+  "name": "Playables.Editor.Tests",
+  "rootNamespace": "Playables.Tests",
   "references": [
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
-    "Haru.Playables.Runtime",
-    "Haru.Playables.Editor"
+    "Playables.Runtime",
+    "Playables.Editor"
   ],
   "includePlatforms": [
     "Editor"

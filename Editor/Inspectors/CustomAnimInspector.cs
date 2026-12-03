@@ -1,12 +1,12 @@
-using Haru.Playables.Components;
-using Haru.Playables.Core;
-using Haru.Playables.Editor.UI;
+using Playables.Components;
+using Playables.Core;
+using Playables.Editor.UI;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Haru.Playables.Editor.Inspectors
+namespace Playables.Editor.Inspectors
 {
     /// <summary>
     /// UI Toolkit custom inspector for <see cref="CustomAnimController"/> displaying default serialized fields

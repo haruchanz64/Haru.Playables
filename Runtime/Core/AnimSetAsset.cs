@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Haru.Playables.Core
+namespace Playables.Core
 {
     /// <summary>
     /// Serializable entry in an <see cref="AnimSetAsset"/> mapping a string key to an <see cref="AnimationClip"/> and default playback settings.
